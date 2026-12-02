@@ -6,7 +6,7 @@ description: List of the release notes listing the product updates.
 # Update both values with every release. If a value is empty, the latest one is taken from the
 # newest release note and the next one is not shown.
 latest_release: "26.49"
-next_release: ""
+next_release: "27.01"
 ---
 {% assign releases = site.releases | sort: 'releaseDate' | reverse %}
 {% if page.latest_release and page.latest_release != "" %}
