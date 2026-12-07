@@ -430,7 +430,7 @@ Here is an example implementation of `NumberFieldView` view class:
     "maxValue": 7,
     "required": true,
     "label": "Required Number Field from 0 to 7",
-    "placeholder": "100"
+    "placeholder": "6"
   },
   "optionalNumberField": {
     "viewClass": "NumberFieldView",
@@ -438,7 +438,7 @@ Here is an example implementation of `NumberFieldView` view class:
     "maxValue": 70,
     "required": false,
     "label": "Optional Number Field from 7 to 70",
-    "placeholder": "99"
+    "placeholder": "69"
   },
   "noLimitsNumberField": {
     "viewClass": "NumberFieldView",
