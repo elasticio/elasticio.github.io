@@ -6,11 +6,9 @@ description: QuickBooks is a software to manage sales and expenses, and keep tra
 icon: quickbooks.png
 icontext: Quickbooks component
 category: quickbooks
-updatedDate: 2024-10-02
-ComponentVersion: 1.0.0
+updatedDate: 2026-12-04
+ComponentVersion: 1.1.0
 ---
-
-# QuickBooks Component
 
 ## Table of Contents
 
@@ -24,7 +22,7 @@ ComponentVersion: 1.0.0
 * [Additional info](#additional-info)
 
 ## Description
-QuickBooks Component is designed to interact with [QuickBooks Online Accounting API](https://developer.intuit.com/app/developer/qbo/docs/get-started)
+QuickBooks component is designed to interact with [QuickBooks Online Accounting API](https://developer.intuit.com/app/developer/qbo/docs/get-started)
 
 ## Credentials
 Quickbooks service uses OAuth 2.0 authorization. [More Info](https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0)
@@ -42,7 +40,7 @@ Below are the steps to obtain and configure your QuickBooks credentials:
 - Client Secret: A confidential key used to authenticate your app.
 - Redirect URI: URL where users will be redirected after authentication.
 4. Set Redirect URIs
-- Add Authorized redirect URI as: `https://{your-tenant-address}/callback/oauth2`
+- Add Authorized [redirect URI](/guides/oauth-callback-redirect-url) as: `https://{your-tenant-address}/callback/oauth2`
 
 To configure Production Credentials go to your app's settings and click `Production Settings` -> `Keys & credentials`
 
@@ -64,25 +62,20 @@ Now you can create new credentials for the component:
 
 ## Triggers
 
-### Get New and Updated Objects Polling
+### Get New and Updated Objects Polling 
 
 Retrieve all the updated objects within a given time range.
 
 #### Configuration Fields
 * **Object Type** - (dropdown, required): Select one of the available object types to pull on.
 * **Time stamp field to poll on** - (dropdown, required): Select the date field to track changes.
+* **Active Status** - (dropdown, optional, default `Active only`): Select which records to retrieve. `Active only` returns only active records (the QuickBooks default), `Active and inactive` returns both active and deactivated records (`Active IN (true, false)`), and `Inactive only` returns only deactivated records (`Active = false`). Object types that don't have an `Active` field in the metadata (for example `Invoice` or `Payment`) are polled without this filter, and a warning is written to the logs.
 * **Emit Behavior** - (dropdown, optional, default `Emit individually`): Defines the way result objects will be emitted, one of `Emit page` or `Emit individually`.
 * **Page Size** - (number, optional, defaults to 100, max 100): Indicates the size of pages to be fetched per request.
 * **Start Time** - (string, optional): The timestamp, in ISO8601 format, to start polling from (inclusive). The default value is the beginning of time (January 1, 1970 at 00:00.000).
 
-#### Input Metadata
-
-None.
-
-#### Output Metadata
-
-- For `Fetch page`: An object with key ***results*** that has an array as its value
-- For `Emit Individually`:  Each object fill the entire message
+> **Please Note:**<br>
+> QuickBooks hides deactivated records from `CreateTime` and `LastUpdatedTime` queries unless `Active` is included in the query. When an existing flow is switched to `Active and inactive` or `Inactive only`, its first run also picks up deactivated records that were last updated within the polled time range.
 
 ## Actions
 
