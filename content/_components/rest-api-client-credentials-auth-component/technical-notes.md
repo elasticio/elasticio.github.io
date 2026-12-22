@@ -5,11 +5,21 @@ description: Technical Notes for the Rest API OAuth2 Client Credentials componen
 icon: rest-api-client-credentials-auth-component.png
 icontext: Rest API OAuth2 Client Credentials component
 category: rest-api-client
-updatedDate: 2025-05-21
-ComponentVersion: 1.4.0
+updatedDate: 2026-12-22
+ComponentVersion: 1.5.0
 ---
 
 ## Changelog
+
+### 1.5.0 (December 22, 2026)
+
+* Fixed request timeout handling in the `HTTP request` action so the default 60-second timeout and custom `Request timeout in sec` (`timeoutInSec`) values are applied directly without being overwritten to 15 seconds
+* Updated Node.js engine to `24.x` and upgraded dependencies:
+  * `@elastic.io/component-commons-library`: `3.2.2` -> `4.0.3`
+  * `elasticio-sailor-nodejs`: `2.7.5` -> `2.7.9`
+  * `axios`: `1.9.0` -> `1.22.0`
+* Removed legacy `elasticio-node` dependency and replaced message creation with a local helper
+* Migrated CI/CD from CircleCI to GitHub Actions and updated `.grype-ignore.yaml`
 
 ### 1.4.0 (May 21, 2025)
 
