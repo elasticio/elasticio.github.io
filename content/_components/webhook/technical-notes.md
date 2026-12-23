@@ -5,13 +5,21 @@ description: Technical Notes for the Webhook component.
 icon: webhook.png
 icontext: Webhook component
 category: webhook
-updatedDate: 2026-01-05
-ComponentVersion: 2.0.1
+updatedDate: 2026-12-23
+ComponentVersion: 2.1.1
 redirect_from:
   - /components/webhook/changelog.html
 ---
 
 ## Changelog
+
+### 2.1.1 (December 23, 2026)
+
+* Added support for `HMAC_TWO_BASE64` (Base64-encoded HMAC-SHA256, e.g. Shopify) and `HMAC_BASE64` (Base64-encoded HMAC-SHA512) credential types
+* Update Node.js engine to `24.x`
+* Migrate CI/CD from CircleCI to GitHub Actions
+* Update dependencies:
+  * `elasticio-sailor-nodejs`: `2.7.7` -> `2.7.9`
 
 ### 2.0.1 (January 05, 2026)
 
