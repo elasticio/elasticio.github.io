@@ -6,31 +6,26 @@ description: The Webhook component receives data at the specified URL to initiat
 icon: webhook.png
 icontext: Webhook component
 category: webhook
-updatedDate: 2026-01-05
-ComponentVersion: 2.0.1
+updatedDate: 2026-12-23
+ComponentVersion: 2.1.1
 ---
 
 ## Table of Contents
 
-* [Description](#description)
-* [Technical Notes](#technical-notes)
-* [Credentials](#credentials)
-* [Triggers](#triggers)
-   * [Receive](#receive)
-* [Supported Data Types](#supported-data-types)
-* [Known Limitations](#known-limitations)
+- [Description](#description)
+- [Credentials](#credentials)
+- [Triggers](#triggers)
+  - [Receive](#receive)
+- [Supported Data Types](#supported-data-types)    
+- [Known Limitations](#known-limitations)
 
 ## Description
 
-An open source component for sending and receiving [WebHooks](https://en.wikipedia.org/wiki/Webhook) on {{site.data.tenant.name}}.
-
-## Technical Notes
-
-The [technical notes](technical-notes) page gives some technical details about Webhook component like [changelog](/components/webhook/technical-notes#changelog).
+{{page.description}}
 
 ## Credentials
 
-The Webhook component supports the following authorisation types:
+The Webhook component supports the following authorization methods:
 
 ![creds](img/credentials.png)
 
@@ -41,17 +36,18 @@ The Webhook component supports the following authorisation types:
 * **API Key Auth** - Use this method to provide an API key as part of the headers to access the resource. This method includes the following fields:
   * **Header Name** - (string, required)
   * **Header Value** - (string, required)
-* **HMAC (sha256/sha512) verification with shared secret** - Use this method to verify requests using a shared secret. This method includes the following fields:
+* **HMAC (sha256/sha512, hex) verification with shared secret** - Use this method to verify requests using a shared secret. This method includes the following fields:
   * **Header Name** - (string, optional, defaults to `x-eio-signature`)
   * **HMAC (sha256/sha512) verification shared secret** - (string, required)
-  
-  ![HMAC-credentials-settings](img/HMAC-credentials-settings.png)
-  > **Please Note:** HMAC authentication signs only the raw request body using HMAC-SHA256 or HMAC-SHA512. The signature is encoded in lowercase hexadecimal with no prefix. Headers, URLs, query parameters, and timestamps are excluded. Signatures remain valid indefinitely.
+* **HMAC (sha256/sha512, Base64) verification with shared secret** - Same as above, but the signature is a Base64-encoded HMAC-SHA256/HMAC-SHA512 (e.g. Shopify webhooks; set **Header Name** to `x-shopify-hmac-sha256`). This method includes the following fields:
+  * **Header Name** - (string, optional, defaults to `x-eio-signature`)
+  * **HMAC (sha256/sha512, Base64) verification shared secret** - (string, required)
+
+> **Please Note:** HMAC authentication signs only the raw request body using HMAC-SHA256 or HMAC-SHA512. The signature is encoded as lowercase hexadecimal (without a prefix) or Base64. Headers, URLs, query parameters, and timestamps are excluded. Signatures remain valid indefinitely.
   
 ## Triggers
 
 ### Receive
-
 This is a simple webhook trigger that receives data as input and initiates the execution of the workflow.
 
 #### Output Metadata
@@ -64,7 +60,7 @@ The message body emitted from the webhook will contain:
 
 Example:
 
-```
+```json
   {
     "recievedBody": "recievedBody",
     "_query": {},
@@ -79,6 +75,7 @@ Example:
 ```
 
 #### Webhook Response
+
 By default, the webhook URL will respond with the following structure: 
 ```json
 {
@@ -87,7 +84,7 @@ By default, the webhook URL will respond with the following structure:
 }
 ```
 
-However, you can specify the exact content of the reply using the [HTTP Reply](https://docs.elastic.io/components/request-reply/index.html) component. In this case, you will receive a reply only when the message reaches the step where the `HTTP Reply` is used, or if an error occurs in other steps between the `Webhook` step and the `HTTP Reply`.
+However, you can specify the exact content of the reply using the [HTTP Reply](https://docs.elastic.io/components/request-reply/) component. In this case, you will receive a reply only when the message reaches the step where the `HTTP Reply` is used, or if an error occurs in other steps between the `Webhook` step and the `HTTP Reply`.
 
 ## Supported Data Types
 
@@ -152,6 +149,7 @@ By supporting these various data types, the Webhook component provides flexibili
 </details>
 
 ## Known Limitations
+
 * Currently, the component supports the following HTTP methods: `POST` and `GET`.
 * When using a `POST` request, only `JSON` or `XML` data can be transferred to the workflow; other types, such as text or files, are not supported.
 * `XML` data will be automatically converted to `JSON` format.
