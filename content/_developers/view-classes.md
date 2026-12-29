@@ -26,6 +26,7 @@ Here are the general view classes which are used to render the input fields in
 | [PasswordFieldView](#passwordfieldview) | Renders a standard password entry text field where the input values are replaced by symbols such as the asterisk (`*`) or a dot (`•`) |
 | [OAuthFieldView](#oauthfieldview)    | Renders a button for initiating the OAuth process |
 | [FileTextView](#filetextview)    | Renders the file upload fields |
+| [NumberFieldView](#numberfieldview) | Renders a numeric input field |
 
 ## TextFieldView
 
@@ -396,6 +397,57 @@ Here is an example of `FileTextView` view class usage in the credentials:
 This will render in the following way:
 
 ![Rendering of the FileTextView view class](/assets/img/references/view-classes/view-class-file-text-view.png "Rendering of the FileTextView view class")
+
+## NumberFieldView
+
+`NumberFieldView` is used to render a numeric input field (`type="number"`) with
+increment and decrement spinner controls. It shares the standard single-line
+field behavior of [TextFieldView](#textfieldview) while enforcing numeric input,
+converting entered values to numbers, and supporting optional minimum and
+maximum bounds.
+
+| Property Name | Type     | Required | Description |
+| :------------ | :------: | :------: | :---------- |
+| label         | `string` | Yes      | Renders a label with the given text above the input field. |
+| required      | `boolean`| Yes      | Specifies whether the input value is required for the component to operate properly or not. When `true` is set, a red asterisk `(*)` appears along with the label. If the value is `false`, filling in the field is optional. Note that `0` is accepted as a valid value for required fields. |
+| minValue      | `number` | No       | Specifies the minimum allowed numeric value. If omitted, defaults to `-1000000`. |
+| maxValue      | `number` | No       | Specifies the maximum allowed numeric value. If omitted, defaults to `1000000`. |
+| placeholder   | `string` | No       | Used to give a short and descriptive text which is rendered in the input field. |
+
+When a value entered in `NumberFieldView` is outside the configured range
+(`minValue` to `maxValue`, or `-1000000` to `1000000` by default), the {{site.data.tenant.name}} UI
+automatically adjusts it to the nearest boundary (`minValue` or `maxValue`).
+Non-empty values are passed to the component configuration as numbers rather
+than strings.
+
+Here is an example implementation of `NumberFieldView` view class:
+
+```js
+"fields": {
+  "requiredNumberField": {
+    "viewClass": "NumberFieldView",
+    "minValue": 0,
+    "maxValue": 7,
+    "required": true,
+    "label": "Required Number Field from 0 to 7",
+    "placeholder": "6"
+  },
+  "optionalNumberField": {
+    "viewClass": "NumberFieldView",
+    "minValue": 7,
+    "maxValue": 70,
+    "required": false,
+    "label": "Optional Number Field from 7 to 70",
+    "placeholder": "69"
+  },
+  "noLimitsNumberField": {
+    "viewClass": "NumberFieldView",
+    "required": false,
+    "label": "Optional Number Field without limits",
+    "placeholder": "123456"
+  }
+}
+```
 
 ## Related links
 
